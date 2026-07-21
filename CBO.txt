@@ -1,0 +1,40 @@
+# 1. Compile updated Swift sources
+
+swiftc -O \
+  -framework Foundation \
+  -framework AppKit \
+  -framework SwiftUI \
+  -framework ScreenCaptureKit \
+  -framework AVFoundation \
+  -framework Carbon \
+  WcapEngine.swift \
+  GlobalHotkeyManager.swift \
+  RegionSelector.swift \
+  MacWcapApp.swift \
+  -o MacWcap
+
+
+# 2. Package inside the .app bundle
+
+mkdir -p MacWcap.app/Contents/MacOS
+
+mkdir -p MacWcap.app/Contents/Resources
+
+cp Info.plist MacWcap.app/Contents/Info.plist
+
+mv MacWcap MacWcap.app/Contents/MacOS/MacWcap
+
+
+# 3. Ad-hoc sign the bundle executable
+
+codesign --force --deep -s - MacWcap.app/Contents/MacOS/MacWcap
+
+
+# 4. Open the application
+
+open MacWcap.app
+
+
+# 5. Permissions Reset
+
+tccutil reset ScreenCapture com.local.MacWcap
